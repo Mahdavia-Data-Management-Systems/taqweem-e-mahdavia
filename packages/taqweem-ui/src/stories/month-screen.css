@@ -1,0 +1,46 @@
+/* Layout glue for the Screens/Month reference story: the kind of CSS an app
+   writes around Taqweem components. Phone first; a nav rail and a wider grid
+   from 960px. */
+
+.demo-shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
+.demo-shell__main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.demo-shell__page {
+  display: grid;
+  gap: var(--tq-space-4);
+  padding: var(--tq-space-4);
+  max-inline-size: 440px;
+  margin-inline: auto;
+}
+
+.demo-shell__side {
+  display: grid;
+  gap: var(--tq-space-4);
+  align-content: start;
+}
+
+@media (min-width: 960px) {
+  .demo-shell {
+    flex-direction: row;
+  }
+
+  /* The nav is last in the markup (bottom bar on phones) and first on screen as a rail. */
+  .demo-shell > .tq-bottom-nav {
+    order: -1;
+  }
+
+  .demo-shell__page {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    max-inline-size: 1200px;
+    padding: var(--tq-space-6);
+    gap: var(--tq-space-6);
+  }
+}

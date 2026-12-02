@@ -1,0 +1,69 @@
+.tq-event-card {
+  display: flex;
+  align-items: center;
+  gap: var(--tq-space-3);
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--tq-space-3);
+  background: var(--tq-color-surface);
+  color: var(--tq-color-text);
+  border: 1px solid var(--tq-color-line);
+  border-inline-start: 3px solid var(--tq-event-tone, var(--tq-tone-gold));
+  border-radius: var(--tq-radius-lg);
+  font: inherit;
+  text-align: start;
+}
+
+.tq-event-card--gold { --tq-event-tone: var(--tq-tone-gold); }
+.tq-event-card--teal { --tq-event-tone: var(--tq-tone-teal); }
+.tq-event-card--terracotta { --tq-event-tone: var(--tq-tone-terracotta); }
+.tq-event-card--indigo { --tq-event-tone: var(--tq-tone-indigo); }
+.tq-event-card--rose { --tq-event-tone: var(--tq-tone-rose); }
+
+.tq-event-card--button {
+  appearance: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tq-event-card--button:hover {
+    box-shadow: var(--tq-shadow-1);
+  }
+}
+
+.tq-event-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.tq-event-card__title {
+  /* The clamp sits on this wrapper; the padding leaves room for Nastaliq
+     strokes so the clip never cuts through them. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  padding-block: 0.1em;
+  font-family: var(--tq-font-heading);
+  font-weight: 400;
+  font-size: calc(var(--tq-font-size-lg) * var(--tq-script-scale));
+  line-height: max(1.25, calc(var(--tq-line-height) - 0.2));
+  overflow-wrap: anywhere;
+}
+
+.tq-event-card__description {
+  color: var(--tq-color-text-muted);
+  font-size: calc(var(--tq-font-size-sm) * var(--tq-script-scale));
+  line-height: var(--tq-line-height);
+  overflow-wrap: anywhere;
+}
+
+.tq-event-card__meta {
+  margin-block-start: var(--tq-space-1);
+  font-size: calc(var(--tq-font-size-xs) * var(--tq-script-scale));
+  color: var(--tq-color-text-muted);
+}

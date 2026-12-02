@@ -1,0 +1,21 @@
+.tq-select {
+  inline-size: 100%;
+}
+
+.tq-select__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tq-select__control {
+  padding-inline-end: calc(var(--tq-space-3) + 28px);
+  cursor: pointer;
+}
+
+.tq-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--tq-space-3);
+  color: var(--tq-color-text-muted);
+  pointer-events: none;
+}

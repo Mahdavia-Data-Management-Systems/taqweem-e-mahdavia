@@ -1,0 +1,16 @@
+.tq-event-marker {
+  display: inline-block;
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--tq-marker-color, var(--tq-tone-terracotta));
+}
+
+.tq-event-marker--diamond { transform: rotate(45deg); }
+.tq-event-marker--dot { border-radius: 50%; }
+
+.tq-event-marker--gold { --tq-marker-color: var(--tq-tone-gold); }
+.tq-event-marker--teal { --tq-marker-color: var(--tq-tone-teal); }
+.tq-event-marker--terracotta { --tq-marker-color: var(--tq-tone-terracotta); }
+.tq-event-marker--indigo { --tq-marker-color: var(--tq-tone-indigo); }
+.tq-event-marker--rose { --tq-marker-color: var(--tq-tone-rose); }

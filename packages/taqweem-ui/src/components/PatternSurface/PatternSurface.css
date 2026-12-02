@@ -1,0 +1,41 @@
+.tq-pattern-surface {
+  position: relative;
+  isolation: isolate;
+  --tq-pattern-strength: 0.08;
+}
+
+.tq-pattern-surface--soft {
+  --tq-pattern-strength: 0.16;
+}
+
+.tq-pattern-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--tq-pattern-strength);
+}
+
+.tq-pattern-surface--dots::before {
+  background-image: radial-gradient(var(--tq-color-pattern-dot) 1px, transparent 1.4px);
+  background-size: 12px 12px;
+  /* Kept low so the dots sit behind text without competing with it. The
+     colour and gain are per-theme tokens: dark mode uses a cooler, dimmer dot. */
+  opacity: calc(var(--tq-pattern-strength) * var(--tq-pattern-dot-gain));
+}
+
+/* Eight-point stars on a square grid, painted in gold through a mask so the
+   colour still comes from a token. */
+.tq-pattern-surface--girih::before {
+  background-color: var(--tq-color-gold);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Cpath d='M24 0v9.9M24 38.1V48M0 24h9.9M38.1 24H48'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Cpath d='M24 0v9.9M24 38.1V48M0 24h9.9M38.1 24H48'/%3E%3C/svg%3E");
+  -webkit-mask-size: 48px 48px;
+  mask-size: 48px 48px;
+  opacity: calc(var(--tq-pattern-strength) * 4);
+}
+
+.tq-pattern-surface__content {
+  position: relative;
+}

@@ -1,0 +1,40 @@
+.tq-segmented-control {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: var(--tq-radius-control);
+  /* Inherits its colour, so it works on the page and on a header. */
+  color: inherit;
+}
+
+.tq-segmented-control__option {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tq-target);
+  min-block-size: var(--tq-target);
+  margin: 0;
+  padding: 0 var(--tq-space-3);
+  border: 0;
+  border-radius: calc(var(--tq-radius-control) - 2px);
+  background: transparent;
+  color: inherit;
+  font-family: var(--tq-font-body);
+  font-size: var(--tq-font-size-sm);
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tq-segmented-control__label {
+  font-size: calc(1em * var(--tq-script-scale));
+  /* One short label: keep its line compact even in Nastaliq. */
+  line-height: 1.3;
+  padding-block: 0.25em;
+}
+
+.tq-segmented-control__option--checked {
+  background: var(--tq-color-today);
+  color: var(--tq-color-on-today);
+}

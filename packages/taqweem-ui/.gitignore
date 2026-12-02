@@ -1,0 +1,11 @@
+node_modules
+dist
+storybook-static
+.superpowers
+.playwright-mcp
+ds-bundle
+.ds-sync
+.design-sync/.cache
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/node_modules

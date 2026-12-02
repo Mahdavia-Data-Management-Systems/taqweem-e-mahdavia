@@ -1,0 +1,21 @@
+.tq-ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--tq-space-2);
+  margin-block: var(--tq-space-3);
+  color: var(--tq-color-gold);
+}
+
+.tq-ornament-divider::before,
+.tq-ornament-divider::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.tq-ornament-divider__motif {
+  flex: none;
+  fill: currentColor;
+}

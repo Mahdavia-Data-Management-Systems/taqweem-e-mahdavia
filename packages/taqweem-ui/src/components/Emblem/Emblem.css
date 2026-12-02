@@ -1,0 +1,16 @@
+.tq-emblem {
+  display: inline-block;
+  flex: none;
+  color: var(--tq-color-gold);
+}
+
+.tq-emblem__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.tq-emblem__fill {
+  fill: currentColor;
+}

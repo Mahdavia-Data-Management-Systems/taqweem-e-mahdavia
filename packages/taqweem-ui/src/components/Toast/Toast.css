@@ -1,0 +1,55 @@
+.tq-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--tq-space-2);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--tq-target);
+  padding-block: var(--tq-space-1);
+  padding-inline: var(--tq-space-4) var(--tq-space-1);
+  /* Inverted against the page so it stands out in both themes. */
+  background: var(--tq-color-text);
+  color: var(--tq-color-ground);
+  border-inline-start: 4px solid var(--tq-toast-tone, var(--tq-color-gold));
+  border-radius: var(--tq-radius-md);
+  box-shadow: var(--tq-shadow-2);
+  font-size: calc(var(--tq-font-size-sm) * var(--tq-script-scale));
+}
+
+.tq-toast--success { --tq-toast-tone: var(--tq-tone-teal); }
+.tq-toast--warning { --tq-toast-tone: var(--tq-tone-terracotta); }
+
+.tq-toast__message {
+  flex: 1;
+  padding-block: var(--tq-space-1);
+  padding-inline-end: var(--tq-space-3);
+}
+
+.tq-toast__action,
+.tq-toast__dismiss {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tq-target);
+  min-block-size: var(--tq-target);
+  margin: 0;
+  padding: 0 var(--tq-space-2);
+  border: 0;
+  border-radius: var(--tq-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tq-toast__action {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tq-toast :focus-visible {
+  outline-color: currentColor;
+}

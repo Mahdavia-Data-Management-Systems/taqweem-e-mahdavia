@@ -1,0 +1,66 @@
+.tq-bottom-nav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  display: flex;
+  background: var(--tq-color-surface);
+  border-block-start: 1px solid var(--tq-color-line);
+  /* Clears the home indicator on phones without a physical button. */
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.tq-bottom-nav__item {
+  appearance: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-inline-size: 0;
+  min-block-size: 56px;
+  margin: 0;
+  padding: var(--tq-space-1);
+  border: 0;
+  background: transparent;
+  color: var(--tq-color-text-muted);
+  font-family: var(--tq-font-body);
+  font-size: calc(var(--tq-font-size-xs) * var(--tq-script-scale));
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tq-bottom-nav__label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-block: 0.2em;
+}
+
+.tq-bottom-nav__item--active {
+  color: var(--tq-color-today);
+}
+
+.tq-bottom-nav__item--active .tq-icon {
+  stroke-width: 2;
+}
+
+@media (min-width: 960px) {
+  .tq-bottom-nav {
+    inset-block: 0 auto;
+    align-self: flex-start;
+    flex-direction: column;
+    inline-size: 88px;
+    block-size: 100vh;
+    padding-block: var(--tq-space-4);
+    border-block-start: 0;
+    border-inline-end: 1px solid var(--tq-color-line);
+  }
+
+  .tq-bottom-nav__item {
+    flex: none;
+    min-block-size: 64px;
+  }
+}

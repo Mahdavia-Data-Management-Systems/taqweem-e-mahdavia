@@ -1,0 +1,50 @@
+.tq-month-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tq-space-1);
+  padding: var(--tq-space-4) var(--tq-space-4) var(--tq-space-5);
+  background: var(--tq-color-header);
+  color: var(--tq-color-on-header);
+  text-align: center;
+}
+
+.tq-month-header--band {
+  /* Room for the patterned edge. */
+  padding-block-end: calc(var(--tq-space-5) + 22px);
+  /* The band paints the last 22px itself and leaves its teeth open to the
+     page behind, so the header colour stops there (1px overlap, no hairline). */
+  background: linear-gradient(var(--tq-color-header), var(--tq-color-header)) no-repeat;
+  background-size: 100% calc(100% - 21px);
+}
+
+.tq-month-header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tq-space-2);
+  inline-size: 100%;
+  margin-block-end: var(--tq-space-2);
+}
+
+.tq-month-header__emblem {
+  color: var(--tq-color-gold-on-header);
+}
+
+.tq-month-header__name {
+  text-align: center;
+}
+
+.tq-month-header__year {
+  margin: 0;
+  color: var(--tq-color-gold-on-header);
+  font-size: calc(var(--tq-font-size-sm) * var(--tq-script-scale) * var(--tq-script-scale));
+  letter-spacing: 0.18em;
+  font-variant-numeric: lining-nums;
+}
+
+.tq-root[lang="ur"] .tq-month-header__year,
+.tq-root[lang="hi"] .tq-month-header__year {
+  letter-spacing: 0.04em;
+}

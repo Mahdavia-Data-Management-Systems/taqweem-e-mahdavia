@@ -1,0 +1,23 @@
+.tq-hijri-date {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--tq-space-2);
+  font-size: calc(var(--tq-font-size-md) * var(--tq-script-scale));
+  line-height: var(--tq-line-height);
+}
+
+.tq-hijri-date--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tq-hijri-date__gregorian {
+  color: var(--tq-color-text-muted);
+  font-size: 0.875em;
+}
+
+.tq-hijri-date--inline .tq-hijri-date__gregorian::before {
+  content: "·";
+  margin-inline-end: var(--tq-space-2);
+}

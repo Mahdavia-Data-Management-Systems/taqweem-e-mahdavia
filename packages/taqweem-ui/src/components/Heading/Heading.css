@@ -1,0 +1,21 @@
+.tq-heading {
+  margin: 0;
+  font-family: var(--tq-font-heading);
+  font-weight: 400;
+  font-size: calc(var(--tq-heading-size, var(--tq-font-size-xl)) * var(--tq-script-scale));
+  /* Headings sit tighter than body text, but Nastaliq still needs its height. */
+  line-height: max(1.2, calc(var(--tq-line-height) - 0.2));
+  letter-spacing: 0.01em;
+  color: inherit;
+  text-align: start;
+}
+
+.tq-root .tq-heading[lang],
+.tq-heading {
+  font-family: var(--tq-font-heading);
+}
+
+.tq-heading--md { --tq-heading-size: var(--tq-font-size-md); }
+.tq-heading--lg { --tq-heading-size: var(--tq-font-size-lg); }
+.tq-heading--xl { --tq-heading-size: var(--tq-font-size-xl); }
+.tq-heading--2xl { --tq-heading-size: var(--tq-font-size-2xl); }

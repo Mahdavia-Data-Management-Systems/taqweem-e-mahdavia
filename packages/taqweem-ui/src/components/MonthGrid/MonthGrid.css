@@ -1,0 +1,41 @@
+.tq-month-grid {
+  display: grid;
+  gap: var(--tq-space-1);
+  inline-size: 100%;
+}
+
+.tq-month-grid__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.tq-month-grid__blank,
+.tq-month-grid__fill {
+  min-block-size: var(--tq-target);
+}
+
+/* Comfortable: ruled cells with room for an event title. */
+.tq-month-grid--comfortable {
+  gap: 0;
+}
+
+.tq-month-grid--comfortable .tq-month-grid__row {
+  gap: 0;
+  border-block-start: 1px solid var(--tq-color-line);
+}
+
+.tq-month-grid--comfortable .tq-day-cell,
+.tq-month-grid--comfortable .tq-month-grid__blank,
+.tq-month-grid--comfortable .tq-month-grid__fill {
+  min-block-size: 84px;
+  border-inline-end: 1px solid var(--tq-color-line);
+}
+
+.tq-month-grid--comfortable .tq-month-grid__row > :last-child {
+  border-inline-end: 0;
+}
+
+.tq-month-grid--comfortable .tq-day-cell__button {
+  border-radius: 0;
+}

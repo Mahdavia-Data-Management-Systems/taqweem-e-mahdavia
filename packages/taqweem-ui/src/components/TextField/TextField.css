@@ -1,0 +1,4 @@
+/* TextField uses the shared field styles in src/styles/field.css. */
+.tq-text-field {
+  inline-size: 100%;
+}

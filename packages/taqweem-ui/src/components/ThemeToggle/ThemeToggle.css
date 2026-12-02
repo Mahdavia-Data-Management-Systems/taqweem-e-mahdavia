@@ -1,0 +1,23 @@
+.tq-theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tq-target);
+  block-size: var(--tq-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .tq-theme-toggle:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}

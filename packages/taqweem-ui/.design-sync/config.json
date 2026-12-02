@@ -1,0 +1,31 @@
+{
+  "pkg": "taqweem-ui",
+  "globalName": "Taqweem",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "npm run build",
+  "entry": "./dist/taqweem.js",
+  "provider": {
+    "component": "TaqweemProvider",
+    "props": {
+      "locale": "en",
+      "theme": "light",
+      "numerals": "latin"
+    }
+  },
+  "titleMap": {
+    "Month": null,
+    "Names": null,
+    "Tokens": null
+  },
+  "overrides": {
+    "MonthGrid": {
+      "cardMode": "column"
+    },
+    "WeekdayRow": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

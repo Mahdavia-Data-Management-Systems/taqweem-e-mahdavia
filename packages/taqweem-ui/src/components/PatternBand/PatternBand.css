@@ -1,0 +1,23 @@
+.tq-pattern-band {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  inline-size: 100%;
+  /* The band is the header's own edge: it paints the header colour and leaves
+     the teeth open, so the page background shows through them unchanged. */
+  color: var(--tq-color-header);
+  pointer-events: none;
+}
+
+.tq-pattern-band path {
+  fill: currentColor;
+}
+
+.tq-pattern-band--bottom {
+  inset-block-end: 0;
+}
+
+.tq-pattern-band--top {
+  inset-block-start: 0;
+  transform: scaleY(-1);
+}

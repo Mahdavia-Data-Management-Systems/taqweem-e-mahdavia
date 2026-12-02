@@ -1,0 +1,4 @@
+/* Three scripts side by side: keep the options the same height. */
+.tq-language-switcher .tq-segmented-control__option {
+  padding-inline: var(--tq-space-3);
+}

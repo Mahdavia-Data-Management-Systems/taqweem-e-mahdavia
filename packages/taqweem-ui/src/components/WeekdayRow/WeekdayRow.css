@@ -1,0 +1,29 @@
+.tq-weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  color: var(--tq-color-text-muted);
+  font-size: calc(var(--tq-font-size-xs) * var(--tq-script-scale));
+  letter-spacing: 0.06em;
+}
+
+.tq-weekday-row__day {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-block: var(--tq-space-1);
+}
+
+/* Latin short names read best as small capitals; other scripts have no case. */
+.tq-root[lang="en"] .tq-weekday-row__day {
+  text-transform: uppercase;
+}
+
+.tq-root[lang="ur"] .tq-weekday-row,
+.tq-root[lang="hi"] .tq-weekday-row {
+  letter-spacing: 0;
+}
+
+.tq-weekday-row__day--friday {
+  color: var(--tq-color-friday);
+}

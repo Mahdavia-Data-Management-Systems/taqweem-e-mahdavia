@@ -1,0 +1,9 @@
+.tq-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.tq-icon--flip {
+  transform: scaleX(-1);
+}

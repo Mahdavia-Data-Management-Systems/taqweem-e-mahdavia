@@ -1,0 +1,22 @@
+.tq-event-list {
+  display: grid;
+  gap: var(--tq-space-3);
+}
+
+.tq-event-list__heading {
+  margin: 0;
+  font-family: var(--tq-font-heading);
+  font-weight: 400;
+  font-size: calc(var(--tq-font-size-lg) * var(--tq-script-scale));
+  line-height: max(1.25, calc(var(--tq-line-height) - 0.2));
+  color: var(--tq-color-text);
+  text-align: start;
+}
+
+.tq-event-list__items {
+  display: grid;
+  gap: var(--tq-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

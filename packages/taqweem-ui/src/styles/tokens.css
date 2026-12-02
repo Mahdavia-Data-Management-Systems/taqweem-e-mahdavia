@@ -1,0 +1,104 @@
+/* Taqweem design tokens.
+   GENERATED from packages/taqweem-core/src/tokens/tokens.json. Do not edit by hand:
+   change tokens.json, then run `npm run tokens` in packages/taqweem-core.
+   Light theme: Tile Garden. Dark theme: Night of the Crescent.
+   Every colour pair used for text is checked by src/test/contrast.test.ts. */
+
+:root, [data-theme="light"] {
+  --tq-color-ground: #fbfaf5;
+  --tq-color-text: #17313a;
+  --tq-color-text-muted: #56707a;
+  --tq-color-header: #14606b;
+  --tq-color-on-header: #fbfaf5;
+  --tq-color-gold-on-header: #f0cf85;
+  --tq-color-surface: #ffffff;
+  --tq-color-line: #cfe0df;
+  --tq-color-gold: #b07c22;
+  --tq-color-accent: #bd4229;
+  --tq-color-on-accent: #fff7f0;
+  --tq-color-today: #14606b;
+  --tq-color-pattern-dot: #14606b;
+  --tq-color-on-today: #fbfaf5;
+  --tq-color-friday: #bd4229;
+  --tq-color-focus: #14606b;
+  --tq-color-scrim: rgba(23, 49, 58, 0.45);
+  --tq-pattern-dot-gain: 1.25;
+
+  --tq-tone-gold: #8a6212;
+  --tq-tone-teal: #14606b;
+  --tq-tone-terracotta: #b53f27;
+  --tq-tone-indigo: #3d4f9f;
+  --tq-tone-rose: #a8456a;
+
+  --tq-radius-sm: 4px;
+  --tq-radius-md: 8px;
+  --tq-radius-lg: 10px;
+  --tq-radius-control: 8px;
+  --tq-ground-glow: none;
+  --tq-shadow-1: 0 1px 2px rgba(23, 49, 58, 0.08), 0 2px 8px rgba(23, 49, 58, 0.06);
+  --tq-shadow-2: 0 4px 12px rgba(23, 49, 58, 0.12), 0 12px 32px rgba(23, 49, 58, 0.12);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --tq-color-ground: #0f1a30;
+  --tq-color-text: #e9e4d4;
+  --tq-color-text-muted: #93a0bb;
+  --tq-color-header: #0a1222;
+  --tq-color-on-header: #f1ead6;
+  --tq-color-gold-on-header: #d4af5a;
+  --tq-color-surface: #16233f;
+  --tq-color-line: #2b3b5e;
+  --tq-color-gold: #d4af5a;
+  --tq-color-accent: #4fb3a9;
+  --tq-color-on-accent: #08201e;
+  --tq-color-today: #d4af5a;
+  --tq-color-pattern-dot: #93a0bb;
+  --tq-color-on-today: #10182a;
+  --tq-color-friday: #8fd3cb;
+  --tq-color-focus: #d4af5a;
+  --tq-color-scrim: rgba(0, 0, 0, 0.6);
+  --tq-pattern-dot-gain: 0.75;
+
+  --tq-tone-gold: #d4af5a;
+  --tq-tone-teal: #4fb3a9;
+  --tq-tone-terracotta: #e58a6f;
+  --tq-tone-indigo: #9aa9ee;
+  --tq-tone-rose: #e594b3;
+
+  --tq-radius-sm: 8px;
+  --tq-radius-md: 14px;
+  --tq-radius-lg: 18px;
+  --tq-radius-control: 999px;
+  --tq-ground-glow: radial-gradient(circle at 80% 0%, #1b2c52 0, transparent 55%);
+  --tq-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --tq-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+:root {
+  --tq-space-1: 4px;
+  --tq-space-2: 8px;
+  --tq-space-3: 12px;
+  --tq-space-4: 16px;
+  --tq-space-5: 20px;
+  --tq-space-6: 24px;
+  --tq-space-7: 32px;
+  --tq-space-8: 40px;
+
+  --tq-font-heading: "Marcellus", "Alegreya", "Noto Serif Devanagari", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", Georgia, serif;
+  --tq-font-body: "Alegreya", "Noto Serif Devanagari", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", Georgia, serif;
+  --tq-font-size-xs: 12px;
+  --tq-font-size-sm: 14px;
+  --tq-font-size-md: 16px;
+  --tq-font-size-lg: 18px;
+  --tq-font-size-xl: 22px;
+  --tq-font-size-2xl: 28px;
+  --tq-line-height: 1.45;
+  --tq-script-scale: 1;
+
+  --tq-target: 44px;
+  --tq-radius-pill: 999px;
+  --tq-duration-fast: 120ms;
+  --tq-duration-base: 200ms;
+}

@@ -1,0 +1,77 @@
+/* Root wrapper rendered by TaqweemProvider. Everything in the system assumes
+   it sits inside .tq-root, which carries lang, dir and data-theme. */
+
+.tq-root {
+  box-sizing: border-box;
+  background-color: var(--tq-color-ground);
+  background-image: var(--tq-ground-glow);
+  background-repeat: no-repeat;
+  color: var(--tq-color-text);
+  font-family: var(--tq-font-body);
+  font-size: var(--tq-font-size-md);
+  line-height: var(--tq-line-height);
+  /* Alegreya defaults to old-style figures; dates need figures of one height. */
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+.tq-root *,
+.tq-root *::before,
+.tq-root *::after {
+  box-sizing: border-box;
+}
+
+/* The same for a component used outside the root, so its width stays honest. */
+[class^="tq-"], [class*=" tq-"] {
+  box-sizing: border-box;
+}
+
+/* Per-script type. The same rules apply to the root and to any element inside
+   it that names its own language, so one Urdu line in an English screen is
+   still set in Nastaliq with room for its tall strokes. */
+.tq-root[lang="en"],
+.tq-root [lang="en"] {
+  --tq-font-heading: "Marcellus", "Alegreya", Georgia, serif;
+  --tq-font-body: "Alegreya", Georgia, serif;
+  --tq-line-height: 1.45;
+  --tq-script-scale: 1;
+}
+
+.tq-root[lang="hi"],
+.tq-root [lang="hi"] {
+  --tq-font-heading: "Noto Serif Devanagari", "Alegreya", serif;
+  --tq-font-body: "Noto Serif Devanagari", "Alegreya", serif;
+  --tq-line-height: 1.6;
+  --tq-script-scale: 1;
+}
+
+.tq-root[lang="ur"],
+.tq-root [lang="ur"] {
+  --tq-font-heading: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alegreya", serif;
+  --tq-font-body: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Alegreya", serif;
+  --tq-line-height: 2.1;
+  --tq-script-scale: 1.15;
+}
+
+.tq-root [lang] {
+  font-family: var(--tq-font-body);
+  line-height: var(--tq-line-height);
+}
+
+.tq-root :focus-visible {
+  outline: 2px solid var(--tq-color-focus);
+  outline-offset: 2px;
+}
+
+.tq-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

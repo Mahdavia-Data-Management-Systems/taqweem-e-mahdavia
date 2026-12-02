@@ -1,0 +1,33 @@
+.tq-skeleton {
+  display: block;
+  background: color-mix(in srgb, var(--tq-color-text-muted) 22%, transparent);
+  border-radius: var(--tq-radius-sm);
+}
+
+.tq-skeleton--text {
+  inline-size: 100%;
+  block-size: 1em;
+  margin-block: 0.3em;
+}
+
+.tq-skeleton--block {
+  inline-size: 100%;
+  block-size: 80px;
+  border-radius: var(--tq-radius-lg);
+}
+
+.tq-skeleton--circle {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tq-skeleton {
+    animation: tq-skeleton-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes tq-skeleton-pulse {
+  50% { opacity: 0.45; }
+}

@@ -1,0 +1,53 @@
+.tq-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tq-space-2);
+  min-block-size: 28px;
+  margin: 0;
+  padding: 0 var(--tq-space-3);
+  border: 1px solid var(--tq-color-line);
+  border-radius: var(--tq-radius-pill);
+  background: var(--tq-color-surface);
+  color: var(--tq-color-text);
+  font-family: var(--tq-font-body);
+  font-size: calc(var(--tq-font-size-sm) * var(--tq-script-scale));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tq-chip__label {
+  padding-block: 0.25em;
+}
+
+.tq-chip__dot {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--tq-chip-tone);
+}
+
+.tq-chip--gold { --tq-chip-tone: var(--tq-tone-gold); }
+.tq-chip--teal { --tq-chip-tone: var(--tq-tone-teal); }
+.tq-chip--terracotta { --tq-chip-tone: var(--tq-tone-terracotta); }
+.tq-chip--indigo { --tq-chip-tone: var(--tq-tone-indigo); }
+.tq-chip--rose { --tq-chip-tone: var(--tq-tone-rose); }
+
+.tq-chip--button {
+  /* A filter chip is a control, so it gets the full touch height. */
+  min-block-size: var(--tq-target);
+  padding-inline: var(--tq-space-4);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tq-chip--selected {
+  border-color: var(--tq-color-today);
+  background: var(--tq-color-today);
+  color: var(--tq-color-on-today);
+}
+
+.tq-chip--selected .tq-chip__dot {
+  background: currentColor;
+}

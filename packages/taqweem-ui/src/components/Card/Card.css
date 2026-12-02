@@ -1,0 +1,18 @@
+.tq-card {
+  position: relative;
+  background: var(--tq-color-surface);
+  color: var(--tq-color-text);
+  border: 1px solid var(--tq-color-line);
+  border-radius: var(--tq-radius-lg);
+}
+
+.tq-card--pad-sm { padding: var(--tq-space-3); }
+.tq-card--pad-md { padding: var(--tq-space-4); }
+.tq-card--pad-lg { padding: var(--tq-space-6); }
+
+/* Keep content clear of the corner ornaments. */
+.tq-card--corners {
+  padding: var(--tq-space-7);
+  border-color: var(--tq-color-gold);
+  border-radius: var(--tq-radius-sm);
+}

@@ -1,0 +1,29 @@
+.tq-corner-ornament {
+  position: absolute;
+  color: var(--tq-color-gold);
+  pointer-events: none;
+  /* The drawing is the top-left corner; --tq-corner-x and -y mirror it. */
+  transform: scale(var(--tq-corner-x, 1), var(--tq-corner-y, 1));
+}
+
+.tq-corner-ornament__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.tq-corner-ornament__gem {
+  fill: currentColor;
+}
+
+.tq-corner-ornament--start-start { inset-block-start: var(--tq-space-1); inset-inline-start: var(--tq-space-1); }
+.tq-corner-ornament--start-end { inset-block-start: var(--tq-space-1); inset-inline-end: var(--tq-space-1); --tq-corner-x: -1; }
+.tq-corner-ornament--end-start { inset-block-end: var(--tq-space-1); inset-inline-start: var(--tq-space-1); --tq-corner-y: -1; }
+.tq-corner-ornament--end-end { inset-block-end: var(--tq-space-1); inset-inline-end: var(--tq-space-1); --tq-corner-x: -1; --tq-corner-y: -1; }
+
+/* In right-to-left the inline sides swap, so the horizontal mirror swaps too. */
+[dir="rtl"] .tq-corner-ornament--start-start,
+[dir="rtl"] .tq-corner-ornament--end-start { --tq-corner-x: -1; }
+[dir="rtl"] .tq-corner-ornament--start-end,
+[dir="rtl"] .tq-corner-ornament--end-end { --tq-corner-x: 1; }

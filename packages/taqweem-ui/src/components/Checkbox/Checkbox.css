@@ -1,0 +1,49 @@
+.tq-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--tq-space-3);
+  min-block-size: var(--tq-target);
+  color: var(--tq-color-text);
+  font-size: calc(var(--tq-font-size-md) * var(--tq-script-scale));
+  cursor: pointer;
+}
+
+.tq-checkbox--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The native input stays in place, invisible, so it keeps its keyboard and
+   screen-reader behaviour; the box beside it is what people see. */
+.tq-checkbox__input {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.tq-checkbox__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border: 1.5px solid var(--tq-color-text-muted);
+  border-radius: var(--tq-radius-sm);
+  color: transparent;
+}
+
+.tq-checkbox__input:checked + .tq-checkbox__box {
+  border-color: var(--tq-color-today);
+  background: var(--tq-color-today);
+  color: var(--tq-color-on-today);
+}
+
+.tq-checkbox__input:focus-visible + .tq-checkbox__box {
+  outline: 2px solid var(--tq-color-focus);
+  outline-offset: 2px;
+}

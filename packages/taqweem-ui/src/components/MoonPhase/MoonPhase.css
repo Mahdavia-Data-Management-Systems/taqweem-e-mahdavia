@@ -1,0 +1,16 @@
+.tq-moon-phase {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: var(--tq-color-gold);
+}
+
+.tq-moon-phase__disc {
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.tq-moon-phase__lit {
+  fill: currentColor;
+}
