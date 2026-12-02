@@ -1,0 +1,61 @@
+name: Design system
+
+on:
+  pull_request:
+    paths:
+      - 'packages/taqweem-core/**'
+      - 'packages/taqweem-ui/**'
+      - '.nvmrc'
+      - '.github/workflows/design-system.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/taqweem-core/**'
+      - 'packages/taqweem-ui/**'
+      - '.nvmrc'
+      - '.github/workflows/design-system.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            packages/taqweem-core/package-lock.json
+            packages/taqweem-ui/package-lock.json
+
+      - name: Core - install
+        working-directory: packages/taqweem-core
+        run: npm ci
+
+      - name: Core - type check
+        working-directory: packages/taqweem-core
+        run: npm run typecheck
+
+      - name: Core - test (includes the check that tokens.css matches tokens.json)
+        working-directory: packages/taqweem-core
+        run: npm test
+
+      - name: UI - install
+        working-directory: packages/taqweem-ui
+        run: npm ci
+
+      - name: UI - type check
+        working-directory: packages/taqweem-ui
+        run: npx tsc -p tsconfig.json
+
+      - name: UI - test
+        working-directory: packages/taqweem-ui
+        run: npm test
+
+      - name: UI - build
+        working-directory: packages/taqweem-ui
+        run: npm run build
