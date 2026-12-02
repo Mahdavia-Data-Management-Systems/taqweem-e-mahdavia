@@ -1,6 +1,7 @@
 name: Design system
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'packages/taqweem-core/**'
