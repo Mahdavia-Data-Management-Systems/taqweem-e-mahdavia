@@ -72,6 +72,7 @@ Decided by the project owner (no code exists yet):
 - **Infrastructure:** Terraform (not Bicep), in `iac/`. `.gitignore` excludes state files and all `*.tfvars` except `*.tfvars.example`; commit `.terraform.lock.hcl`.
 - **No JS workspace:** packages are linked with `file:` dependencies, not pnpm/npm workspaces — React Native's Metro bundler needs extra monorepo configuration. Each Node project keeps its own lockfile; raise it with the user before introducing a workspace.
 - **Node:** version 24, pinned in `.nvmrc` and used by CI.
+- **Commit messages never mention Claude.** Do not add `Co-Authored-By: Claude …` trailers or "Generated with Claude Code" footers to commits or pull requests. `.githooks/commit-msg` strips any that slip in; enable it once per clone with `git config core.hooksPath .githooks`.
 - **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages; add `api`, `web`, `mobile` and `iac` workflows as those areas are scaffolded.
 
 ## Intended layout
