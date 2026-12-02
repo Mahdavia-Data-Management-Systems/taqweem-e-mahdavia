@@ -1,0 +1,75 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.swp
+*.user
+*.suo
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+# Node (web, mobile, packages)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+coverage/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+.vercel/
+
+# .NET (api)
+bin/
+obj/
+TestResults/
+*.nupkg
+publish/
+
+# React Native (mobile)
+.expo/
+.metro-health-check*
+*.jsbundle
+mobile/ios/Pods/
+mobile/ios/build/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+*.keystore
+!debug.keystore
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Infrastructure (Terraform)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local throwaway scratch files
+.taqweem/
