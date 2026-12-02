@@ -1,0 +1,133 @@
+name: Mobile release
+
+# Builds a signed Android App Bundle and uploads it to the internal testing track on
+# Google Play. Every secret and variable comes from the "prod" GitHub environment:
+#
+#   Secrets
+#     ANDROID_UPLOAD_KEYSTORE_BASE64    the upload keystore file, base64-encoded
+#     ANDROID_UPLOAD_KEYSTORE_PASSWORD  password of the keystore
+#     ANDROID_UPLOAD_KEY_PASSWORD       password of the key inside it
+#     GOOGLE_PLAY_SERVICE_ACCOUNT_JSON  JSON key of the service account allowed to release
+#   Variables
+#     ANDROID_UPLOAD_KEY_ALIAS          alias of the key inside the keystore
+#     PLAY_RELEASE_STATUS               optional; "draft" until the app has had its first
+#                                       review on Google Play, then remove it ("completed")
+
+on:
+  push:
+    tags:
+      - 'mobile-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version name shown to users, e.g. 1.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# Never run two releases at once, and never cancel one part-way through an upload.
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+jobs:
+  internal:
+    name: Deploy to internal track
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Work out the version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          version="${INPUT_VERSION:-${GITHUB_REF_NAME#mobile-v}}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version '$version' is not in the form 1.2.3 (tag it as mobile-v1.2.3)."
+            exit 1
+          fi
+          echo "name=$version" >> "$GITHUB_OUTPUT"
+          # Google Play needs a number that rises with every upload.
+          echo "code=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Check the prod environment is configured
+        env:
+          ANDROID_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ vars.ANDROID_UPLOAD_KEY_ALIAS }}
+        run: |
+          missing=0
+          for name in ANDROID_UPLOAD_KEYSTORE_BASE64 ANDROID_UPLOAD_KEYSTORE_PASSWORD \
+                      ANDROID_UPLOAD_KEY_PASSWORD GOOGLE_PLAY_SERVICE_ACCOUNT_JSON \
+                      ANDROID_UPLOAD_KEY_ALIAS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set in the prod environment."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Lint, type check and test
+        working-directory: mobile
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Write the upload keystore
+        env:
+          ANDROID_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
+          echo "ANDROID_UPLOAD_KEYSTORE_FILE=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+
+      - name: Build the signed app bundle
+        working-directory: mobile/android
+        env:
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ vars.ANDROID_UPLOAD_KEY_ALIAS }}
+        run: >
+          bash ./gradlew bundleRelease --no-daemon
+          -PappVersionCode=${{ steps.version.outputs.code }}
+          -PappVersionName=${{ steps.version.outputs.name }}
+
+      # Kept so the very first build can be uploaded to Google Play by hand, and for reference.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taqweem-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}-aab
+          path: mobile/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload to the internal track on Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.mahdavisonline.taqweem
+          releaseFiles: mobile/android/app/build/outputs/bundle/release/app-release.aab
+          releaseName: ${{ steps.version.outputs.name }} (${{ steps.version.outputs.code }})
+          track: internal
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}

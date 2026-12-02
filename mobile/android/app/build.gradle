@@ -72,6 +72,14 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+/**
+ * Release signing. The release workflow (.github/workflows/mobile-release.yml) points
+ * ANDROID_UPLOAD_KEYSTORE_FILE at the Google Play upload keystore. When it is not set,
+ * release builds are signed with the debug key so they still build on a developer machine;
+ * Google Play rejects such a build.
+ */
+def uploadKeystoreFile = System.getenv("ANDROID_UPLOAD_KEYSTORE_FILE")
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -82,8 +90,9 @@ android {
         applicationId "com.mahdavisonline.taqweem"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // The release workflow passes these with -PappVersionCode and -PappVersionName.
+        versionCode((project.findProperty("appVersionCode") ?: "1") as Integer)
+        versionName(project.findProperty("appVersionName") ?: "1.0")
     }
     signingConfigs {
         debug {
@@ -92,15 +101,21 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            if (uploadKeystoreFile) {
+                storeFile file(uploadKeystoreFile)
+                storePassword System.getenv("ANDROID_UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_UPLOAD_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig uploadKeystoreFile ? signingConfigs.release : signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
