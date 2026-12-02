@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-This repository has no commits yet. The only code is the design system in `packages/taqweem-core` and `packages/taqweem-ui`; `api/`, `web/`, `mobile/` and `iac/` are empty. Outside `packages/` there are no build, lint, or test commands yet — do not assume tooling for those areas beyond the planned stack below; check what exists and ask the user when a choice has not been made.
+The code so far is the design system in `packages/taqweem-core` and `packages/taqweem-ui`, and a Hello World React Native app in `mobile/`; `api/`, `web/` and `iac/` are empty. For the empty areas there are no build, lint, or test commands yet — do not assume tooling for those areas beyond the planned stack below; check what exists and ask the user when a choice has not been made.
 
 **Update this file as each area is scaffolded** — add its real build/lint/test commands (including how to run a single test) and architecture notes.
 
@@ -50,6 +50,26 @@ Rules for building UI in this project:
 - **Style with `--tq-*` CSS variables**; component classes are prefixed `tq-`. Phone-first: layouts start at 360px and open up at 600px and 960px.
 - Each component lives in `packages/taqweem-ui/src/components/<Name>/` with its code, styles, tests and stories together.
 
+## Mobile app (`mobile/`)
+
+React Native 0.88 app, **Android only** (the iOS project was deleted on purpose — do not re-add it). Application ID and Kotlin package: `com.mahdavisonline.taqweem`. New architecture and Hermes are enabled. `mobile/` is the React Native project root; the native Android project is `mobile/android`. Currently a single Hello World screen in `App.tsx`; it does not use `taqweem-core` yet.
+
+Commands (run from `mobile/`):
+
+- `npm ci` — install
+- `npm start` — Metro bundler; `npm run android` — build, install and launch on an emulator or device
+- `npm test` — Jest; `npx jest -t "name"` runs one test
+- `npm run typecheck`, `npm run lint`
+- `./gradlew assembleDebug` from `mobile/android` — build a debug APK
+
+Notes:
+
+- Building or running the Android app needs JDK 17 and the Android SDK (platform 37, build tools 37.0.0, NDK 27.1.12297006; Gradle downloads missing SDK pieces on first build). On the owner's Windows machine these are installed (JDK at `C:\Program Files\Eclipse Adoptium\jdk-17*`, SDK at `%LOCALAPPDATA%\Android\Sdk`) and Node 24 is available through `fnm`; a shell opened before the install may lack `JAVA_HOME`/`ANDROID_HOME`.
+- **Windows 260-character path limit:** the native (C++) build fails with `ninja: error: ... Filename longer than 260 characters` when the repo sits in a deep folder, because object file names embed the absolute path of `node_modules`. `subst` drive letters and junctions do not help (Gradle and Node resolve them back to the real path). The build works from a short path such as `C:\tq\mobile` (verified 2026-12-02: built, installed and showed Hello World on an API 37 emulator). CI on Linux is unaffected.
+- **First launch of a debug build on Android 17 (API 37) asks to "find, connect to … nearby devices"** (local network access). It must be allowed, or the app cannot reach Metro and shows "Unable to load script".
+- `jest.setup.js` mocks `react-native-safe-area-context`: the real `SafeAreaProvider` renders nothing under Jest.
+- To use `taqweem-core` here, Metro must be told to watch `../packages/taqweem-core` (`watchFolders` in `metro.config.js`) because it lives outside `mobile/`.
+
 ## Planned stack
 
 Decided by the project owner (no code exists yet):
@@ -73,20 +93,20 @@ Decided by the project owner (no code exists yet):
 - **No JS workspace:** packages are linked with `file:` dependencies, not pnpm/npm workspaces — React Native's Metro bundler needs extra monorepo configuration. Each Node project keeps its own lockfile; raise it with the user before introducing a workspace.
 - **Node:** version 24, pinned in `.nvmrc` and used by CI.
 - **Commit messages never mention Claude.** Do not add `Co-Authored-By: Claude …` trailers or "Generated with Claude Code" footers to commits or pull requests. `.githooks/commit-msg` strips any that slip in; enable it once per clone with `git config core.hooksPath .githooks`.
-- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages; add `api`, `web`, `mobile` and `iac` workflows as those areas are scaffolded.
+- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages and `.github/workflows/mobile.yml` covers the app (lint, type check, tests, debug APK build); add `api`, `web` and `iac` workflows as those areas are scaffolded.
 
 ## Intended layout
 
 - `api/` — .NET 11 backend API
 - `web/` — website code (Next.js)
-- `mobile/` — React Native app
+- `mobile/` — React Native app (Android only)
 - `packages/` — shared TypeScript for `web/` and `mobile/`: `taqweem-core`, `taqweem-ui`
 - `iac/` — infrastructure as code (Terraform)
 - `docs/` — documentation and planning documents (`docs/design-system/` holds the design system's spec and build plan)
 - `.taqweem/` — local scratch space for one-time, throwaway files needed during development (ad-hoc scripts, sample data, temporary output). Gitignored; put such files here rather than in the source folders, and never reference anything in it from committed code.
 - `.github/` — GitHub configuration and CI workflows
 
-Git does not track empty directories, so `api/`, `web/`, `mobile/` and `iac/` will not appear in a commit until they contain files.
+Git does not track empty directories, so `api/`, `web/` and `iac/` will not appear in a commit until they contain files.
 
 ## Context
 
