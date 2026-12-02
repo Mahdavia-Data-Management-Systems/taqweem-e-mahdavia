@@ -1,2 +1,6 @@
 # Hooks are shell scripts and must keep LF line endings on Windows.
 .githooks/* text eol=lf
+
+# The Gradle wrapper is a shell script run on Linux in CI.
+mobile/android/gradlew text eol=lf
+*.bat text eol=crlf
