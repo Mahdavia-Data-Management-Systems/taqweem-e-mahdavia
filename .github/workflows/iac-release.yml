@@ -1,0 +1,25 @@
+name: Infrastructure release
+
+# Applies the prod infrastructure (iac/environments/prod) to Azure. Started by hand from the
+# Actions tab; nothing deploys on a push. The variables and the secret it reads, from the
+# repository and from the "prod" GitHub environment, are listed at the top of iac-deploy.yml.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+# One release at a time; a second run waits instead of racing the first on Terraform state.
+concurrency:
+  group: iac-release
+  cancel-in-progress: false
+
+jobs:
+  infra-prod:
+    name: Deploy infrastructure (prod)
+    uses: ./.github/workflows/iac-deploy.yml
+    with:
+      environment: prod
+    secrets: inherit

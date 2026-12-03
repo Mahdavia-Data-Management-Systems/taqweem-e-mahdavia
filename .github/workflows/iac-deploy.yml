@@ -1,0 +1,77 @@
+name: Deploy infrastructure
+
+# Reusable: applies iac/environments/<environment> with Terraform. Called by iac-release.yml.
+# It reads:
+#
+#   Repository variables (the same for every environment)
+#     AZURE_CLIENT_ID        client ID of the app registration sp-mdms-github (signs in with
+#                            OIDC, so there is no client secret)
+#     AZURE_TENANT_ID        tenant that owns the subscriptions
+#   Variables of the GitHub environment with the same name as the target
+#     AZURE_SUBSCRIPTION_ID  subscription the resources are created in
+#   Secrets of that environment
+#     TF_API_TOKEN           Terraform Cloud token for the MDMS organization (state only)
+#
+# iac/README.md describes the one-time setup behind each of them.
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: 'Target environment (a folder in iac/environments and a GitHub environment)'
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        working-directory: iac/environments/${{ inputs.environment }}
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_USE_OIDC: true
+      TF_TOKEN_app_terraform_io: ${{ secrets.TF_API_TOKEN }}
+      TF_VAR_azure_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the environment is configured
+        run: |
+          missing=0
+          for name in ARM_CLIENT_ID ARM_TENANT_ID ARM_SUBSCRIPTION_ID TF_TOKEN_app_terraform_io; do
+            # A value of only spaces (the placeholder) counts as missing.
+            if [ -z "${!name// /}" ]; then
+              echo "::error::$name is empty: a variable or secret is missing or still a placeholder, in the repository or in the '${{ inputs.environment }}' environment (see the top of iac-deploy.yml)."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        working-directory: iac
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -input=false
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve -input=false
