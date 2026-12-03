@@ -9,6 +9,12 @@ variable "location" {
   default     = "centralindia"
 }
 
+variable "swa_location" {
+  description = "Azure region for Static Web App (may differ from main location)"
+  type        = string
+  default     = "eastasia"
+}
+
 locals {
   tags = {
     environment = "prod"
