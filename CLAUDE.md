@@ -124,6 +124,7 @@ Decided by the project owner:
 
 ## Agreed conventions
 
+- **Developer tools and supporting apps go in `tools/`** (decided by the project owner), each in its own folder `tools/<name>/` with a `README.md` saying what it does and how to run it. A Node tool is an independent npm project with its own lockfile, like every other Node project here. Do not put tools in `web/`, `mobile/`, `api/` or `packages/`, and give a tool its own CI workflow with path filters if it needs one.
 - **Shared API client:** the API publishes an OpenAPI spec; generate a single TypeScript client from it for both `web/` and `mobile/` rather than hand-writing request types in each.
 - **`packages/`:** home for shared TypeScript — the design system today, the generated API client later.
 - **Infrastructure:** Terraform (not Bicep), in `iac/`. `.gitignore` excludes state files and all `*.tfvars` except `*.tfvars.example`; commit `.terraform.lock.hcl`.
@@ -139,11 +140,12 @@ Decided by the project owner:
 - `mobile/` — React Native app (Android only)
 - `packages/` — shared TypeScript for `web/` and `mobile/`: `taqweem-core`, `taqweem-ui`
 - `iac/` — infrastructure as code (Terraform)
+- `tools/` — developer tools and supporting apps that are kept and committed (scripts, generators, small internal apps), one folder per tool: `tools/<name>/`. Not part of what ships to users. Empty so far.
 - `docs/` — documentation and planning documents (`docs/design-system/` holds the design system's spec and build plan)
-- `.taqweem/` — local scratch space for one-time, throwaway files needed during development (ad-hoc scripts, sample data, temporary output). Gitignored; put such files here rather than in the source folders, and never reference anything in it from committed code.
+- `.taqweem/` — local scratch space for one-time, throwaway files needed during development (ad-hoc scripts, sample data, temporary output). Gitignored; put such files here rather than in the source folders, and never reference anything in it from committed code. Anything worth keeping goes in `tools/` instead.
 - `.github/` — GitHub configuration and CI workflows
 
-Git does not track empty directories, so `api/` will not appear in a commit until it contains files.
+Git does not track empty directories, so `api/` and `tools/` will not appear in a commit until they contain files.
 
 ## Context
 
