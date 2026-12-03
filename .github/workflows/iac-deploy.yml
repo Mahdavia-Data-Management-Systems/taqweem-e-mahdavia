@@ -1,6 +1,6 @@
 name: Deploy infrastructure
 
-# Reusable: applies iac/environments/<environment> with Terraform. Called by iac-release.yml.
+# Reusable: applies iac/environments/<environment> with Terraform. Called by prod-release.yml.
 # It reads:
 #
 #   Repository variables (the same for every environment)

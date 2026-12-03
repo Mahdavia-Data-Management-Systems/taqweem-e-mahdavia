@@ -1,8 +1,11 @@
-name: Infrastructure release
+name: Prod release
 
-# Applies the prod infrastructure (iac/environments/prod) to Azure. Started by hand from the
-# Actions tab; nothing deploys on a push. The variables and the secret it reads, from the
-# repository and from the "prod" GitHub environment, are listed at the top of iac-deploy.yml.
+# Releases the website to prod: applies the infrastructure (iac/environments/prod), then builds
+# web/ and uploads it to the Static Web App. Started by hand from the Actions tab; nothing deploys
+# on a push. The variables and secrets each job reads, from the repository and from the "prod"
+# GitHub environment, are listed at the top of iac-deploy.yml and web-deploy.yml.
+#
+# The Android app is released separately, by mobile-release.yml.
 
 on:
   workflow_dispatch:
@@ -13,7 +16,7 @@ permissions:
 
 # One release at a time; a second run waits instead of racing the first on Terraform state.
 concurrency:
-  group: iac-release
+  group: prod-release
   cancel-in-progress: false
 
 jobs:
@@ -23,3 +26,12 @@ jobs:
     with:
       environment: prod
     secrets: inherit
+
+  # Runs after the infrastructure because the Static Web App and the deployment token in Key
+  # Vault must exist before the site can be uploaded.
+  web-prod:
+    name: Deploy website (prod)
+    needs: infra-prod
+    uses: ./.github/workflows/web-deploy.yml
+    with:
+      environment: prod
