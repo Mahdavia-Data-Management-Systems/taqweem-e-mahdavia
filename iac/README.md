@@ -2,29 +2,49 @@
 
 Terraform for the Taqweem Azure footprint. The layout follows `ishqnama-web`: one folder per
 environment under `environments/`, each with its own Terraform Cloud workspace. Today there is one
-environment, `prod`, and it creates one resource: the resource group `rg-taqweem-prod`.
+environment, `prod`. It creates:
 
-Shared modules, when they are needed, go in `modules/azure/<name>/`.
+| Resource                        | Name               | Notes                                              |
+| ------------------------------- | ------------------ | -------------------------------------------------- |
+| Resource group                  | `rg-taqweem-prod`  | In `centralindia`                                  |
+| Static Web App (Free)           | `swa-taqweem-prod` | Hosts the website in `web/`; in `eastasia`, because Static Web Apps is offered in few regions |
+| Key Vault                       | `kv-taqweem-prod`  | Holds the secret `swa-deployment-token`            |
+
+Terraform creates the Static Web App but does not upload the site: `web-deploy.yml` builds `web/`
+and uploads it, using the deployment token it reads from the Key Vault. The Key Vault's access
+policy is granted to whichever identity ran the apply, so the apply and the website deploy must use
+the same service principal (in CI both use `sp-mdms-github`).
+
+Shared modules are in `modules/azure/<name>/` (`swa`, `keyvault`), copied from `ishqnama-web`.
 
 ## Workflows
 
 | Workflow          | Trigger                          | What it does                                                    |
 | ----------------- | -------------------------------- | --------------------------------------------------------------- |
 | `iac.yml`         | Pull requests and `main`, when `iac/` changes | Format check and `terraform validate`. Reads no secrets. |
-| `iac-release.yml` | By hand (Actions tab)            | Applies `environments/prod` by calling `iac-deploy.yml`.        |
+| `prod-release.yml` | By hand (Actions tab)           | Applies `environments/prod` by calling `iac-deploy.yml`, then deploys the website by calling `web-deploy.yml`. |
 | `iac-deploy.yml`  | Called by other workflows        | Init, validate, plan and apply for one environment.             |
+| `web-deploy.yml`  | Called by other workflows        | Builds `web/` and uploads it to the Static Web App.             |
 
 The apply runs with `-auto-approve`. What stops an unintended change from reaching Azure is the
 protection on the GitHub environment (see step 3).
 
 ## One-time setup
 
-None of this is in Terraform. It has to be done once before the first run of `iac-release.yml`.
+None of this is in Terraform. It has to be done once before the first run of `prod-release.yml`.
 
 ### 1. Azure subscription
 
-Pick the subscription for prod and note its ID and the ID of the tenant that owns it. A resource
-group needs only the `Microsoft.Resources` provider, which is registered on every subscription.
+Pick the subscription for prod and note its ID and the ID of the tenant that owns it.
+
+The Key Vault and the Static Web App need the resource providers `Microsoft.KeyVault` and
+`Microsoft.Web`. The azurerm provider registers missing ones itself at the start of a run, which
+can add several minutes to the first apply on a fresh subscription; to do it ahead of time:
+
+```bash
+az provider register --namespace Microsoft.KeyVault --wait
+az provider register --namespace Microsoft.Web --wait
+```
 
 ### 2. Service principal for GitHub Actions
 
@@ -85,7 +105,8 @@ itself; Terraform Cloud only stores the state.
 
 ### 5. First deployment
 
-Run **Infrastructure release** from the Actions tab. The apply prints `resource_group_name` and
+Run **Prod release** from the Actions tab. When it finishes, the site is at the address in the
+`swa_default_hostname` output. The apply also prints `key_vault_name`, `resource_group_name` and
 `resource_group_id`.
 
 ## Working locally

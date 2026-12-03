@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The code so far is the design system in `packages/taqweem-core` and `packages/taqweem-ui`, a Hello World React Native app in `mobile/`, and Terraform for one resource group in `iac/`; `api/` and `web/` are empty. For the empty areas there are no build, lint, or test commands yet — do not assume tooling for those areas beyond the planned stack below; check what exists and ask the user when a choice has not been made.
+The code so far is the design system in `packages/taqweem-core` and `packages/taqweem-ui`, a Hello World React Native app in `mobile/`, a Hello World Next.js site in `web/`, and Terraform in `iac/` for the Azure resources that host the site; `api/` is empty. For the empty area there are no build, lint, or test commands yet — do not assume tooling for it beyond the planned stack below; check what exists and ask the user when a choice has not been made.
 
 **Update this file as each area is scaffolded** — add its real build/lint/test commands (including how to run a single test) and architecture notes.
 
@@ -72,9 +72,28 @@ Notes:
 - `jest.setup.js` mocks `react-native-safe-area-context`: the real `SafeAreaProvider` renders nothing under Jest.
 - To use `taqweem-core` here, Metro must be told to watch `../packages/taqweem-core` (`watchFolders` in `metro.config.js`) because it lives outside `mobile/`.
 
+## Website (`web/`)
+
+Next.js 16 (App Router, TypeScript), built as a **static export** (`output: "export"` in `next.config.ts`) because it is hosted on an Azure Static Web App on the Free plan, which serves files only. Currently a single Hello World page in `src/app/page.tsx`; it does not use `taqweem-ui` yet.
+
+Commands (run from `web/`):
+
+- `npm ci` — install
+- `npm run dev` — development server at http://localhost:3000
+- `npm run build` — static export to `out/`
+- `npm run typecheck`
+
+Notes:
+
+- **No server features:** a static export has no API routes, server actions, middleware or request-time rendering. Anything dynamic must run in the browser or come from the API.
+- `public/staticwebapp.config.json` is the Static Web App's routing configuration; the build copies it to `out/`.
+- There is no lint or test setup yet.
+- **Deployment:** `.github/workflows/web.yml` type checks and builds on pull requests and `main`. The site is published only by `.github/workflows/prod-release.yml` (manual), which applies the infrastructure and then calls `.github/workflows/web-deploy.yml` to build `web/` and upload `web/out`. The deploy reads the deployment token from Key Vault; no GitHub secret holds it.
+- When the site starts using `taqweem-ui`, `web.yml` and `web-deploy.yml` must build `packages/taqweem-ui` first.
+
 ## Infrastructure (`iac/`)
 
-Terraform, laid out like `ishqnama-web`'s `infra/`: one folder per environment under `iac/environments/`, each with its own Terraform Cloud workspace in the `MDMS` organization (state only; Terraform runs on the GitHub runner). Today there is only `prod` (workspace `taqweem-e-mahdavia-prod`), which creates the resource group `rg-taqweem-prod`. Read `iac/README.md` before changing it; it lists the one-time setup that is not in Terraform (federated credential on `sp-mdms-github`, repository and environment variables, the secret, the workspace).
+Terraform, laid out like `ishqnama-web`'s `infra/`: one folder per environment under `iac/environments/`, each with its own Terraform Cloud workspace in the `MDMS` organization (state only; Terraform runs on the GitHub runner). Today there is only `prod` (workspace `taqweem-e-mahdavia-prod`), which creates the resource group `rg-taqweem-prod`, the Static Web App `swa-taqweem-prod` that hosts `web/`, and the Key Vault `kv-taqweem-prod` holding the Static Web App's deployment token. Shared modules are in `iac/modules/azure/`. Read `iac/README.md` before changing it; it lists the one-time setup that is not in Terraform (federated credential on `sp-mdms-github`, repository and environment variables, the secret, the workspace).
 
 Commands (run from `iac/environments/prod`):
 
@@ -84,15 +103,15 @@ Commands (run from `iac/environments/prod`):
 
 Notes:
 
-- **Nothing deploys on a push.** `.github/workflows/iac.yml` only checks format and validates. `.github/workflows/iac-release.yml` (manual) applies prod by calling the reusable `.github/workflows/iac-deploy.yml`, which applies with `-auto-approve`.
+- **Nothing deploys on a push.** `.github/workflows/iac.yml` only checks format and validates. `.github/workflows/prod-release.yml` (manual) applies prod by calling the reusable `.github/workflows/iac-deploy.yml`, which applies with `-auto-approve`, and then deploys the website by calling `.github/workflows/web-deploy.yml`.
 - The deploy signs in to Azure with OIDC as `sp-mdms-github` and reads the repository variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`, and from the `prod` GitHub environment the variable `AZURE_SUBSCRIPTION_ID` and the secret `TF_API_TOKEN`.
 - App registrations are managed by hand in the portal, not by Terraform, as in `ishqnama-web`.
 
 ## Planned stack
 
-Decided by the project owner (no code exists yet):
+Decided by the project owner:
 
-- **Web UI:** Next.js, in `web/`
+- **Web UI:** Next.js, in `web/` (scaffolded; see above)
 - **Backend API:** .NET 11, in `api/` (solution with `src/` and `tests/` inside). Top-level rather than under `web/` because the mobile app consumes it too.
 - **Mobile app:** React Native, Android only, in `mobile/`
 
@@ -111,7 +130,7 @@ Decided by the project owner (no code exists yet):
 - **No JS workspace:** packages are linked with `file:` dependencies, not pnpm/npm workspaces — React Native's Metro bundler needs extra monorepo configuration. Each Node project keeps its own lockfile; raise it with the user before introducing a workspace.
 - **Node:** version 24, pinned in `.nvmrc` and used by CI.
 - **Commit messages never mention Claude.** Do not add `Co-Authored-By: Claude …` trailers or "Generated with Claude Code" footers to commits or pull requests. `.githooks/commit-msg` strips any that slip in; enable it once per clone with `git config core.hooksPath .githooks`.
-- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages and `.github/workflows/mobile.yml` covers the app (lint, type check, tests, debug APK build), with `.github/workflows/mobile-release.yml` for releases to Google Play. `.github/workflows/iac.yml` validates the Terraform, and `iac-release.yml` with `iac-deploy.yml` applies it. Add `api` and `web` workflows as those areas are scaffolded.
+- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages and `.github/workflows/mobile.yml` covers the app (lint, type check, tests, debug APK build), with `.github/workflows/mobile-release.yml` for releases to Google Play. `.github/workflows/iac.yml` validates the Terraform and `.github/workflows/web.yml` builds the website; `prod-release.yml` deploys both through the reusable `iac-deploy.yml` and `web-deploy.yml`. Add an `api` workflow when that area is scaffolded.
 
 ## Intended layout
 
@@ -124,7 +143,7 @@ Decided by the project owner (no code exists yet):
 - `.taqweem/` — local scratch space for one-time, throwaway files needed during development (ad-hoc scripts, sample data, temporary output). Gitignored; put such files here rather than in the source folders, and never reference anything in it from committed code.
 - `.github/` — GitHub configuration and CI workflows
 
-Git does not track empty directories, so `api/` and `web/` will not appear in a commit until they contain files.
+Git does not track empty directories, so `api/` will not appear in a commit until it contains files.
 
 ## Context
 
