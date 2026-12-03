@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The code so far is the design system in `packages/taqweem-core` and `packages/taqweem-ui`, and a Hello World React Native app in `mobile/`; `api/`, `web/` and `iac/` are empty. For the empty areas there are no build, lint, or test commands yet — do not assume tooling for those areas beyond the planned stack below; check what exists and ask the user when a choice has not been made.
+The code so far is the design system in `packages/taqweem-core` and `packages/taqweem-ui`, a Hello World React Native app in `mobile/`, and Terraform for one resource group in `iac/`; `api/` and `web/` are empty. For the empty areas there are no build, lint, or test commands yet — do not assume tooling for those areas beyond the planned stack below; check what exists and ask the user when a choice has not been made.
 
 **Update this file as each area is scaffolded** — add its real build/lint/test commands (including how to run a single test) and architecture notes.
 
@@ -72,6 +72,22 @@ Notes:
 - `jest.setup.js` mocks `react-native-safe-area-context`: the real `SafeAreaProvider` renders nothing under Jest.
 - To use `taqweem-core` here, Metro must be told to watch `../packages/taqweem-core` (`watchFolders` in `metro.config.js`) because it lives outside `mobile/`.
 
+## Infrastructure (`iac/`)
+
+Terraform, laid out like `ishqnama-web`'s `infra/`: one folder per environment under `iac/environments/`, each with its own Terraform Cloud workspace in the `MDMS` organization (state only; Terraform runs on the GitHub runner). Today there is only `prod` (workspace `taqweem-e-mahdavia-prod`), which creates the resource group `rg-taqweem-prod`. Read `iac/README.md` before changing it; it lists the one-time setup that is not in Terraform (federated credential on `sp-mdms-github`, repository and environment variables, the secret, the workspace).
+
+Commands (run from `iac/environments/prod`):
+
+- `terraform fmt -check -recursive ../..` — format check (`terraform fmt -recursive ../..` to fix)
+- `terraform init -backend=false` then `terraform validate` — validate without a Terraform Cloud token
+- `terraform providers lock -platform=linux_amd64 -platform=windows_amd64` — refresh the committed lock file after a provider version change
+
+Notes:
+
+- **Nothing deploys on a push.** `.github/workflows/iac.yml` only checks format and validates. `.github/workflows/iac-release.yml` (manual) applies prod by calling the reusable `.github/workflows/iac-deploy.yml`, which applies with `-auto-approve`.
+- The deploy signs in to Azure with OIDC as `sp-mdms-github` and reads the repository variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`, and from the `prod` GitHub environment the variable `AZURE_SUBSCRIPTION_ID` and the secret `TF_API_TOKEN`.
+- App registrations are managed by hand in the portal, not by Terraform, as in `ishqnama-web`.
+
 ## Planned stack
 
 Decided by the project owner (no code exists yet):
@@ -95,7 +111,7 @@ Decided by the project owner (no code exists yet):
 - **No JS workspace:** packages are linked with `file:` dependencies, not pnpm/npm workspaces — React Native's Metro bundler needs extra monorepo configuration. Each Node project keeps its own lockfile; raise it with the user before introducing a workspace.
 - **Node:** version 24, pinned in `.nvmrc` and used by CI.
 - **Commit messages never mention Claude.** Do not add `Co-Authored-By: Claude …` trailers or "Generated with Claude Code" footers to commits or pull requests. `.githooks/commit-msg` strips any that slip in; enable it once per clone with `git config core.hooksPath .githooks`.
-- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages and `.github/workflows/mobile.yml` covers the app (lint, type check, tests, debug APK build), with `.github/workflows/mobile-release.yml` for releases to Google Play; add `api`, `web` and `iac` workflows as those areas are scaffolded.
+- **CI:** one workflow per area with path filters, so a change in one area does not build the others. `.github/workflows/design-system.yml` covers both design system packages and `.github/workflows/mobile.yml` covers the app (lint, type check, tests, debug APK build), with `.github/workflows/mobile-release.yml` for releases to Google Play. `.github/workflows/iac.yml` validates the Terraform, and `iac-release.yml` with `iac-deploy.yml` applies it. Add `api` and `web` workflows as those areas are scaffolded.
 
 ## Intended layout
 
@@ -108,7 +124,7 @@ Decided by the project owner (no code exists yet):
 - `.taqweem/` — local scratch space for one-time, throwaway files needed during development (ad-hoc scripts, sample data, temporary output). Gitignored; put such files here rather than in the source folders, and never reference anything in it from committed code.
 - `.github/` — GitHub configuration and CI workflows
 
-Git does not track empty directories, so `api/`, `web/` and `iac/` will not appear in a commit until they contain files.
+Git does not track empty directories, so `api/` and `web/` will not appear in a commit until they contain files.
 
 ## Context
 
